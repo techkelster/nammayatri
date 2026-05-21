@@ -1213,6 +1213,7 @@ convertPlanToPlanEntity driverId applicationDate isCurrentPlanEntity driverPlan 
   paymentCurrency <- case currency of
     INR -> pure INR
     EUR -> pure EUR
+    ETB -> pure ETB
     _ -> throwError $ InvalidRequest "Invalid currency" -- is it correct?
   offers <- SPayment.offerListCache merchantId driverId merchantOpCityId plan.serviceName =<< makeOfferReq paymentCurrency applicationDate plan.paymentMode transporterConfig_
   let allPendingAndOverDueDriverfee = dueDriverFees <> pendingRegistrationDfee
