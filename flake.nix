@@ -20,8 +20,10 @@
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable";
 
     # Backend inputs
+    # Ethiopia fork: shared-kernel pointed at techkelster/shared-kernel (ethiopia-migration
+    # branch) which adds ETB currency, Ethiopian languages, country, and regions.
     shared-kernel = {
-      url = "github:nammayatri/shared-kernel";
+      url = "github:techkelster/shared-kernel/ethiopia-migration";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
